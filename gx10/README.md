@@ -8,6 +8,7 @@ Start with the upstream [setup guide](../docs/setup.md). The cables follow **1 â
 
 * Use [nodes-ring4.example.json](nodes-ring4.example.json) as a template for `config/nodes-ring4.local.json`. Replace the SSH user, host names, management addresses, interfaces and fabric settings. Management addresses in 192.0.2.0/24 and fabric addresses in 10.88.0.0/16 are examples. Keep the routes, interface selection, node map and launchers consistent.
 * Merge [site.example.json](site.example.json) into the ignored `config/site.json`. Review the fan policy and management interface. The example points at this fork and branch. Each node's Git origin must agree with the site. See [carrying a site change](../docs/setup.md#carrying-a-site-change-of-your-own) before switching an existing deployment.
+* Install [Mediaware](mediaware/README.md) on all four nodes and start its CPU converter on node 1. Both aliases can then read inline PDFs, WAV audio and MP4 video.
 * Copy the ring profile to `config/ds41f-1214-ring.local.json`. Follow the upstream prerequisites for weights, vector, images and the memory guard. Run `bin/spark --cluster-config config/ds41f-1214-ring.local.json doctor` before starting. Keep the original site files for rollback.
 
 ## Switch models through sparkDash

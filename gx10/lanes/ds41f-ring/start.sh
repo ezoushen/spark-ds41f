@@ -64,7 +64,13 @@ free_boxes() {
   local n others=""
   for n in local "${WORKERS[@]}"; do
     local names
-    if [[ $n == local ]]; then names=$(docker ps --format '{{.Names}}'); else names=$("${SSH[@]}" "$n" "docker ps --format '{{.Names}}'"); fi
+    if [[ $n == local ]]; then
+      names=$(docker ps --format '{{.Names}}')
+      # The CPU-only Mediaware converter stays up across model switches.
+      names=$(grep -vx 'gx10-mediaware-docling' <<<"$names" || true)
+    else
+      names=$("${SSH[@]}" "$n" "docker ps --format '{{.Names}}'")
+    fi
     names=$(grep -vxE 'spark-ds41f|buildx_buildkit_.*|glm53-tp2-nfs' <<<"$names" || true)
     [[ -z $names ]] || others+="$n: $(tr '\n' ' ' <<<"$names")"$'\n'
   done

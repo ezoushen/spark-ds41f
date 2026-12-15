@@ -1,0 +1,31 @@
+name: gx10-mediaware
+services:
+  docling:
+    image: gx10-mediaware-docling:dc6d33b
+    container_name: gx10-mediaware-docling
+    cpuset: "10-13"
+    mem_limit: 4g
+    memswap_limit: 4g
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:15001:5001"
+    environment:
+      DOCLING_SERVE_ENABLE_CALLBACKS: "false"
+      DOCLING_SERVE_ENABLE_REMOTE_SERVICES: "false"
+      DOCLING_SERVE_ENG_LOC_NUM_WORKERS: "1"
+      DOCLING_SERVE_MAX_NUM_PAGES: "64"
+      DOCLING_SERVE_MAX_FILE_SIZE: "12582912"
+      DOCLING_SERVE_QUEUE_MAX_SIZE: "4"
+      DOCLING_SERVE_MAX_DOCUMENT_TIMEOUT: "30"
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - models:/home/docling/.cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/ready', timeout=3).close()"]
+      interval: 15s
+      timeout: 5s
+      start_period: 90s
+      retries: 4
+volumes:
+  models:

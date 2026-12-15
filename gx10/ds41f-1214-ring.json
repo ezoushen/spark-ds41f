@@ -17,7 +17,27 @@
       }
     },
     "environment": {
-      "SPARK_DS41F_ENGRAM_PACKED_DIR": "/cache/spark-ds41f/engram-264-v1-1214"
+      "SPARK_DS41F_ENGRAM_PACKED_DIR": "/cache/spark-ds41f/engram-264-v1-1214",
+      "PYTHONPATH": "/opt/spark-ds41f/candidate/vllm:/opt/mediaware",
+      "LLM_MEDIA_BRIDGE_FACTORY": "resolve_media:resolve",
+      "ASR_PRESET": "whisper_tiny"
+    },
+    "container": {
+      "mounts": [
+        [
+          "{checkout}/cache",
+          "/cache",
+          "rw"
+        ],
+        [
+          "{home}/lanes/ds41f-ring/mediaware-dc6d33b",
+          "/opt/mediaware",
+          "ro"
+        ]
+      ]
     }
+  },
+  "add_serve_options": {
+    "--middleware": "llm_media_bridge.asgi.MediaMiddleware"
   }
 }

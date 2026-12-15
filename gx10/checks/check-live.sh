@@ -10,8 +10,16 @@ d=json.loads(subprocess.check_output(['docker','inspect','spark-ds41f']))[0]
 assert d['Config']['Image']=='spark-ds41f:1214'
 print(d['Image'])
 assert d['State']['Running'] and d['RestartCount']==0
-g=json.load(open('config/ds41f-1214-ring.local.json'))['set']['glp']
+profile=json.load(open('config/ds41f-1214-ring.local.json'))
+g=profile['set']['glp']
 env=dict(k.split('=',1) for k in d['Config']['Env'])
+if middleware:=profile.get('add_serve_options',{}).get('--middleware'):
+    assert d['Args'][d['Args'].index('--middleware')+1]==middleware
+    for key in ('PYTHONPATH','LLM_MEDIA_BRIDGE_FACTORY','ASR_PRESET'):
+        assert env[key]==profile['set']['environment'][key]
+    media,=[m for m in d['Mounts'] if m['Destination']=='/opt/mediaware']
+    assert not media['RW']
+    print(middleware,env['LLM_MEDIA_BRIDGE_FACTORY'],env['ASR_PRESET'],'read-only')
 assert float(env['WEIGHTLESS_STEER_ALPHA'])==g['alpha'] and env['WEIGHTLESS_STEER_MODEL']==g['served_model_name']
 assert json.loads(env['WEIGHTLESS_STEER_GENERATION_DEFAULTS'])==g['generation_defaults']
 mount,=[m for m in d['Mounts'] if m['Destination']=='/glp/vector.gguf']
