@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ssh_user": "ubuntu",
+  "nodes": [
+    {
+      "name": "gx10-1",
+      "rank": 0,
+      "head": true,
+      "management_ip": "192.0.2.1",
+      "control_ip": "10.88.251.1",
+      "roce_peer_hcas": {
+        "1": [
+          "rocep1s0f0",
+          "roceP2p1s0f0"
+        ],
+        "3": [
+          "rocep1s0f1",
+          "roceP2p1s0f1"
+        ]
+      },
+      "roce_subnets": {
+        "rocep1s0f0": "10.88.251.0/24",
+        "roceP2p1s0f0": "10.88.252.0/24",
+        "rocep1s0f1": "10.88.248.0/24",
+        "roceP2p1s0f1": "10.88.247.0/24"
+      }
+    },
+    {
+      "name": "gx10-2",
+      "rank": 1,
+      "head": false,
+      "management_ip": "192.0.2.2",
+      "control_ip": "10.88.251.2",
+      "transfer_host": "10.88.251.2",
+      "roce_peer_hcas": {
+        "0": [
+          "rocep1s0f0",
+          "roceP2p1s0f0"
+        ],
+        "2": [
+          "rocep1s0f1",
+          "roceP2p1s0f1"
+        ]
+      },
+      "roce_subnets": {
+        "rocep1s0f0": "10.88.251.0/24",
+        "roceP2p1s0f0": "10.88.252.0/24",
+        "rocep1s0f1": "10.88.250.0/24",
+        "roceP2p1s0f1": "10.88.249.0/24"
+      }
+    },
+    {
+      "name": "gx10-4",
+      "rank": 2,
+      "head": false,
+      "management_ip": "192.0.2.3",
+      "control_ip": "10.88.254.2",
+      "roce_peer_hcas": {
+        "1": [
+          "rocep1s0f1",
+          "roceP2p1s0f1"
+        ],
+        "3": [
+          "rocep1s0f0",
+          "roceP2p1s0f0"
+        ]
+      },
+      "roce_subnets": {
+        "rocep1s0f1": "10.88.250.0/24",
+        "roceP2p1s0f1": "10.88.249.0/24",
+        "rocep1s0f0": "10.88.254.0/24",
+        "roceP2p1s0f0": "10.88.253.0/24"
+      },
+      "transfer_host": "10.88.254.2"
+    },
+    {
+      "name": "gx10-3",
+      "rank": 3,
+      "head": false,
+      "management_ip": "192.0.2.4",
+      "control_ip": "10.88.254.1",
+      "transfer_host": "10.88.247.2",
+      "roce_peer_hcas": {
+        "2": [
+          "rocep1s0f0",
+          "roceP2p1s0f0"
+        ],
+        "0": [
+          "rocep1s0f1",
+          "roceP2p1s0f1"
+        ]
+      },
+      "roce_subnets": {
+        "rocep1s0f0": "10.88.254.0/24",
+        "roceP2p1s0f0": "10.88.253.0/24",
+        "rocep1s0f1": "10.88.248.0/24",
+        "roceP2p1s0f1": "10.88.247.0/24"
+      }
+    }
+  ]
+}

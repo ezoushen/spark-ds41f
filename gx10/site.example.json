@@ -1,0 +1,17 @@
+{
+  "shape": "tp4-ring",
+  "set": {
+    "environment": {
+      "GLOO_SOCKET_IFNAME": "enp1s0f0np0",
+      "NCCL_SOCKET_IFNAME": "enp1s0f0np0",
+      "TP_SOCKET_IFNAME": "enp1s0f0np0"
+    },
+    "host": {
+      "fan_control": false
+    },
+    "deployment": {
+      "repository": "https://github.com/ezoushen/spark-ds41f.git",
+      "branch": "gx10/1214-ring"
+    }
+  }
+}

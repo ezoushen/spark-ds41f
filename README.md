@@ -1,5 +1,7 @@
 # spark-ds41f
 
+See the [four-node GX10 configuration](gx10/README.md) for this fork’s 1214 ring profile, launchers and checks.
+
 **DeepSeek V4.1 Flash on DGX Sparks. No switch required.\***
 
 A reproducible deployment of DeepSeek-V4.1-Flash-1214 across one to eight DGX Sparks:

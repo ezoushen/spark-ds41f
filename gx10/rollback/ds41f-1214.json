@@ -1,0 +1,13 @@
+{
+  "extends": {"config": "config/ds41f-1209-fixes.local.json"},
+  "set": {
+    "model": "v41-flash-1214",
+    "models": {
+      "v41-flash-1214": {
+        "hub": "{home}/.cache/huggingface/hub",
+        "snapshot": "models--deepseek-ai--DeepSeek-V4.1-Flash-1214/snapshots/8108c1f477ea07125394e8be834696f6f9b13cfe"
+      }
+    },
+    "environment": {"SPARK_DS41F_ENGRAM_PACKED_DIR": "/cache/spark-ds41f/engram-264-v1-1214"}
+  }
+}

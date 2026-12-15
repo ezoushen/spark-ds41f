@@ -1,0 +1,23 @@
+{
+  "extends": {
+    "config": "config/cluster.json",
+    "shape": "tp4-ring"
+  },
+  "set": {
+    "glp": {
+      "served_model_name": "deepseek-v4.1-flash-weightless",
+      "alpha": 0.65,
+      "repo": "Mike7jaz/DeepSeek-V4.1-Flash-1214-abliterated-cyber-GLP-27-L11-37-a0.65",
+      "revision": "2d1b99f192bb6952767f24bebb1342a8342276c6",
+      "file": "glp.deepseek-v41-flash-1214-GLP-27-L11-37-a0.65.gguf",
+      "sha256": "d2a32d3f5f397003cea9d89ddafeb48cbc82a4f4b2a6fd0bff6d61ef0d875243",
+      "generation_defaults": {
+        "temperature": 0.3,
+        "top_p": 0.95
+      }
+    },
+    "environment": {
+      "SPARK_DS41F_ENGRAM_PACKED_DIR": "/cache/spark-ds41f/engram-264-v1-1214"
+    }
+  }
+}
